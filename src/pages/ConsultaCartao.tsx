@@ -85,7 +85,7 @@ export default function ConsultaCartao({ onBack, onEnter }: ConsultaCartaoProps)
               <ArrowLeft size={16} /> Voltar ao site
             </button>
             <button onClick={onEnter} className="hidden sm:inline-flex items-center gap-2 rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-[#002F5C]/30 hover:text-[#002F5C]">
-              ÁÁÁÁrea reservada
+              ÁÁÁrea reservada
             </button>
           </div>
         </div>
@@ -96,7 +96,7 @@ export default function ConsultaCartao({ onBack, onEnter }: ConsultaCartaoProps)
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#002F5C]/70">Consulta pública</p>
           <h1 className="mt-3 text-3xl font-black tracking-tight text-[#002F5C]">Consultar cartão de vacinação</h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
-            Introduza o número do Bilhete de Identidade para consultar as informações de vacinação registadas não sistema.
+            Introduza o número do Bilhete de Identidade para consultar as informações de vacinação registadas no sistema.
           </p>
         </div>
       </div>

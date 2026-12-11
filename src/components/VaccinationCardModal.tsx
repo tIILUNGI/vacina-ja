@@ -68,7 +68,7 @@ export default function VaccinationCardModal({ patient, history, onClose, autoPr
         </div>
 
         <div className="vc-modal-hint vc-no-print">
-          O cartão fica guardado não sistema através do histórico de vacinação. Na janela de impressão escolha
+          O cartão fica guardado no sistema através do histórico de vacinação. Na janela de impressão escolha
           <strong> “Guardar como PDF”</strong> para arquivar ou enviar por email.
         </div>
 

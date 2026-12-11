@@ -140,7 +140,7 @@ export default function Alerts() {
         {loading && alerts.length === 0 ? (
           <div className="card py-12 text-center text-slate-400 text-sm">A carregar alertas...</div>
         ) : alerts.length === 0 ? (
-          <div className="card py-12 text-center text-slate-400 text-sm">Não há alertas não momento. Todos os stocks estão OK.</div>
+          <div className="card py-12 text-center text-slate-400 text-sm">Não há alertas no momento. Todos os stocks estão OK.</div>
         ) : (
           alerts.map((alert) => {
             const Icon = iconForAlert(alert.type);
@@ -179,7 +179,7 @@ export default function Alerts() {
           <Info size={24} strokeWidth={1.5} className="text-slate-300" />
         </div>
         <p className="text-sm font-medium text-slate-500 text-center px-6">
-          Os alertas são calculados não servidor sempre que esta página é aberta ou actualizada.
+          Os alertas são calculados no servidor sempre que esta página é aberta ou actualizada.
         </p>
       </div>
     </div>

@@ -52,7 +52,7 @@ export async function forceOnlineMode(): Promise<boolean> {
 }
 
 // Check if we should use offline mode.
-// Offline mode exists only when não backend URL is configured.
+// Offline mode exists only when no backend URL is configured.
 export function isOffline(): boolean {
   return !getApiBaseUrl();
 }
@@ -88,7 +88,7 @@ export const apiFetch = async (endpoint: string, options?: RequestInit): Promise
   };
   if (sessionUserId && !mergedHeaders['x-user-id']) mergedHeaders['x-user-id'] = sessionUserId;
 
-  // If não backend URL configured, use offline mode (localStorage)
+  // If no backend URL configured, use offline mode (localStorage)
   if (!baseUrl) {
     return handleOfflineRequest(endpoint, { ...options, headers: mergedHeaders });
   }

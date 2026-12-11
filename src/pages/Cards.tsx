@@ -133,7 +133,7 @@ export default function Cards() {
           <h1 className="page-title">Cartões de Vacinação</h1>
           <p className="page-subtitle">
             Consulte, imprima ou guarde em PDF o cartão oficial de cada paciente. O cartão é actualizado
-            automaticamente com as doses registadas não sistema.
+            automaticamente com as doses registadas no sistema.
           </p>
         </div>
 
@@ -143,7 +143,7 @@ export default function Cards() {
             <p className="text-lg font-black text-slate-900 leading-none mt-1">{patients.length}</p>
           </div>
           <div className="rounded-lg border border-slate-200 bg-white px-4 py-2 shadow-sm">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Doses não cartão</p>
+            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Doses no cartão</p>
             <p className="text-lg font-black text-brand-primary leading-none mt-1">{history.length}</p>
           </div>
           <button

@@ -23,43 +23,43 @@ interface LandingProps {
 const services = [
   {
     icon: Calendar,
-    title: 'Calend\u00e1rio Nacional de Vacina\u00e7\u00e3o',
-    description: 'Consulta do esquema vacinal por grupo et\u00e1rio, com acompanhamento das doses previstas pelo PAV.',
+    title: 'Calendário Nacional de Vacinação',
+    description: 'Consulta do esquema vacinal por grupo etário, com acompanhamento das doses previstas pelo PAV.',
   },
   {
     icon: Users,
-    title: 'Gest\u00e3o de Utentes',
-    description: 'Registo e identifica\u00e7\u00e3o de utentes com valida\u00e7\u00e3o rigorosa do Bilhete de Identidade de Angola.',
+    title: 'Gestão de Utentes',
+    description: 'Registo e identificação de utentes com validação rigorosa do Bilhete de Identidade de Angola.',
   },
   {
     icon: Syringe,
-    title: 'Registo de Vacina\u00e7\u00e3o',
-    description: 'Controlo das doses administradas, lotes, datas e respons\u00e1vel t\u00e9cnico, com regras cl\u00ednicas aplicadas.',
+    title: 'Registo de Vacinação',
+    description: 'Controlo das doses administradas, lotes, datas e responsável técnico, com regras clínicas aplicadas.',
   },
   {
     icon: FileText,
-    title: 'Cart\u00e3o Digital de Vacina\u00e7\u00e3o',
-    description: 'Cart\u00e3o visual imprim\u00edvel e dispon\u00edvel não sistema para consulta posterior, a qualquer momento.',
+    title: 'Cartão Digital de Vacinação',
+    description: 'Cartão visual imprimível e disponível no sistema para consulta posterior, a qualquer momento.',
   },
   {
     icon: ShieldCheck,
-    title: 'Controlo e Seguran\u00e7a',
-    description: 'Perfis de acesso, valida\u00e7\u00f5es de elegibilidade e rastreabilidade das opera\u00e7\u00f5es não posto.',
+    title: 'Controlo e Segurança',
+    description: 'Perfis de acesso, validações de elegibilidade e rastreabilidade das operações no posto.',
   },
   {
     icon: Building2,
-    title: 'Gest\u00e3o de Stock',
-    description: 'Monitoriza\u00e7\u00e3o de frascos, lotes, validade e alertas de stock baixo para apoio \u00e0 decis\u00e3o.',
+    title: 'Gestão de Stock',
+    description: 'Monitorização de frascos, lotes, validade e alertas de stock baixo para apoio à decisão.',
   },
 ];
 
 const schedule = [
-  { age: 'Ao nascer', vaccines: 'BCG \u00b7 Hepatite B' },
-  { age: '2 meses', vaccines: 'P\u00f3lio (VPO) \u00b7 Pentavalente \u00b7 Pneumoc\u00f3cica \u00b7 Rotav\u00edrus' },
-  { age: '4 meses', vaccines: 'P\u00f3lio (VPO) \u00b7 VPI \u00b7 Pentavalente \u00b7 Pneumoc\u00f3cica \u00b7 Rotav\u00edrus' },
-  { age: '6 meses', vaccines: 'P\u00f3lio (VPO) \u00b7 Pentavalente \u00b7 Pneumoc\u00f3cica \u00b7 Mal\u00e1ria \u00b7 Vitamina A' },
-  { age: '9 meses', vaccines: 'VPI \u00b7 Sarampo/Rub\u00e9ola \u00b7 Febre Amarela \u00b7 Mal\u00e1ria' },
-  { age: '15 meses', vaccines: 'Sarampo/Rub\u00e9ola (2.\u00aa dose)' },
+  { age: 'Ao nascer', vaccines: 'BCG · Hepatite B' },
+  { age: '2 meses', vaccines: 'Pólio (VPO) · Pentavalente · Pneumocócica · Rotavírus' },
+  { age: '4 meses', vaccines: 'Pólio (VPO) · VPI · Pentavalente · Pneumocócica · Rotavírus' },
+  { age: '6 meses', vaccines: 'Pólio (VPO) · Pentavalente · Pneumocócica · Malária · Vitamina A' },
+  { age: '9 meses', vaccines: 'VPI · Sarampo/Rubéola · Febre Amarela · Malária' },
+  { age: '15 meses', vaccines: 'Sarampo/Rubéola (2.ª dose)' },
 ];
 
 export default function Landing({ onEnter, onConsult }: LandingProps) {
@@ -69,12 +69,12 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
       <div className="bg-[#002F5C] text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 text-[11px] sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
-            <span className="font-semibold tracking-wide">Rep\u00fablica de Angola</span>
+            <span className="font-semibold tracking-wide">República de Angola</span>
             <span className="hidden text-white/50 sm:inline">|</span>
-            <span className="hidden text-white/80 sm:inline">Minist\u00e9rio da Sa\u00fade</span>
+            <span className="hidden text-white/80 sm:inline">Ministério da Saúde</span>
           </div>
           <div className="flex items-center gap-4 text-white/80">
-            <span className="hidden items-center gap-1.5 md:inline-flex"><Phone size={12} /> Linha de Sa\u00fade: 150</span>
+            <span className="hidden items-center gap-1.5 md:inline-flex"><Phone size={12} /> Linha de Saúde: 150</span>
             <span className="hidden items-center gap-1.5 lg:inline-flex"><Clock size={12} /> Atendimento institucional</span>
           </div>
         </div>
@@ -85,18 +85,18 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-slate-50">
-              <img src="/logo.jpeg" alt="Vacina J\u00e1" className="h-10 w-10 object-contain" />
+              <img src="/logo.jpeg" alt="Vacina Já" className="h-10 w-10 object-contain" />
             </div>
             <div>
-              <p className="text-base font-black tracking-tight text-[#002F5C]">VACINA J\u00c1</p>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Sistema Nacional de Vacina\u00e7\u00e3o</p>
+              <p className="text-base font-black tracking-tight text-[#002F5C]">VACINA JÁ</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Sistema Nacional de Vacinação</p>
             </div>
           </div>
 
           <nav className="hidden items-center gap-7 text-sm font-medium text-slate-600 lg:flex">
             <a href="#programa" className="hover:text-[#002F5C] transition-colors">Programa</a>
-            <a href="#servicos" className="hover:text-[#002F5C] transition-colors">Servi\u00e7os</a>
-            <a href="#calendario" className="hover:text-[#002F5C] transition-colors">Calend\u00e1rio</a>
+            <a href="#servicos" className="hover:text-[#002F5C] transition-colors">Serviços</a>
+            <a href="#calendario" className="hover:text-[#002F5C] transition-colors">Calendário</a>
             <a href="#contactos" className="hover:text-[#002F5C] transition-colors">Contactos</a>
           </nav>
 
@@ -118,15 +118,15 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
           <div>
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#002F5C]/12 bg-white/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#002F5C] shadow-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-[#C8960C]" />
-              Programa Ampliado de Vacina\u00e7\u00e3o
+              Programa Ampliado de Vacinação
             </p>
             <h1 className="max-w-2xl text-4xl font-black leading-tight tracking-tight text-[#002F5C] sm:text-5xl">
-              Gest\u00e3o de vacina\u00e7\u00e3o com rigor, rastreabilidade e servi\u00e7o ao cidad\u00e3o.
+              Gestão de vacinação com rigor, rastreabilidade e serviço ao cidadão.
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-slate-600">
-              O Vacina J\u00e1 apoia os postos de vacina\u00e7\u00e3o não registo de utentes, administra\u00e7\u00e3o de vacinas,
-              controlo de stock e emiss\u00e3o do cart\u00e3o digital de vacina\u00e7\u00e3o, em conformidade com as orienta\u00e7\u00f5es
-              do Minist\u00e9rio da Sa\u00fade de Angola.
+              O Vacina Já apoia os postos de vacinação no registo de utentes, administração de vacinas,
+              controlo de stock e emissão do cartão digital de vacinação, em conformidade com as orientações
+              do Ministério da Saúde de Angola.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -134,7 +134,7 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
                 onClick={onConsult}
                 className="inline-flex items-center gap-2 rounded-md bg-[#002F5C] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#00457A]"
               >
-                Consultar Cart\u00e3o de Vacina\u00e7\u00e3o <ArrowRight size={16} />
+                Consultar Cartão de Vacinação <ArrowRight size={16} />
               </button>
               <button
                 onClick={onEnter}
@@ -146,9 +146,9 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
 
             <div className="mt-10 grid gap-4 sm:grid-cols-3">
               {[
-                { value: '14', label: 'Vacinas não calend\u00e1rio' },
-                { value: '100%', label: 'Valida\u00e7\u00e3o de dados' },
-                { value: 'Digital', label: 'Cart\u00e3o imprim\u00edvel' },
+                { value: '14', label: 'Vacinas não calendário' },
+                { value: '100%', label: 'Validação de dados' },
+                { value: 'Digital', label: 'Cartão imprimível' },
               ].map((item) => (
                 <div key={item.label} className="border-l-2 border-[#C8960C] pl-4">
                   <p className="text-2xl font-black text-[#002F5C]">{item.value}</p>
@@ -161,8 +161,8 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
           <div className="rounded-xl border border-[#D7E5F2] bg-white/90 p-6 shadow-sm backdrop-blur lg:p-8">
             <div className="flex items-start justify-between gap-4 border-b border-[#E6EEF5] pb-5">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">Informa\u00e7\u00e3o institucional</p>
-                <h2 className="mt-2 text-xl font-bold text-slate-900">Compromisso com a sa\u00fade p\u00fablica</h2>
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">Informação institucional</p>
+                <h2 className="mt-2 text-xl font-bold text-slate-900">Compromisso com a saúde pública</h2>
               </div>
               <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#002F5C]/6 text-[#002F5C]">
                 <ShieldCheck size={24} />
@@ -171,10 +171,10 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
 
             <div className="mt-5 space-y-4">
               {[
-                'Registo seguro e rastre\u00e1vel das vacina\u00e7\u00f5es administradas.',
-                'Valida\u00e7\u00e3o rigorosa do BI angolanão e identifica\u00e7\u00e3o do utente.',
-                'Regras cl\u00ednicas aplicadas para proteger grupos eleg\u00edveis.',
-                'Cart\u00e3o de vacina\u00e7\u00e3o dispon\u00edvel para impress\u00e3o e consulta posterior.',
+                'Registo seguro e rastreável das vacinações administradas.',
+                'Validação rigorosa do BI angolano e identificação do utente.',
+                'Regras clínicas aplicadas para proteger grupos elegíveis.',
+                'Cartão de vacinação disponível para impressão e consulta posterior.',
               ].map((text) => (
                 <div key={text} className="flex items-start gap-3">
                   <CheckCircle2 size={18} className="mt-0.5 flex-shrink-0 text-[#0A7A3B]" />
@@ -186,7 +186,7 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
             <div className="mt-6 rounded-lg bg-[#F3F8FC] border border-[#D7E5F2] p-4">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Acesso reservado</p>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                O acesso ao sistema \u00e9 destinado a profissionais autorizados do posto de vacina\u00e7\u00e3o.
+                O acesso ao sistema é destinado a profissionais autorizados do posto de vacinação.
               </p>
               <button
                 onClick={onEnter}
@@ -203,9 +203,9 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
       <section className="border-b border-[#D7E5F2] bg-white">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 md:grid-cols-3 lg:px-8">
           {[
-            { icon: ShieldCheck, title: 'Dados validados', desc: 'Regras cl\u00ednicas e valida\u00e7\u00e3o rigorosa do BI angolano.' },
-            { icon: Building2, title: 'Uso institucional', desc: 'Fluxo pensado para postos e equipas de vacina\u00e7\u00e3o.' },
-            { icon: FileText, title: 'Registo rastre\u00e1vel', desc: 'Hist\u00f3rico de doses e cart\u00e3o de vacina\u00e7\u00e3o consult\u00e1vel.' },
+            { icon: ShieldCheck, title: 'Dados validados', desc: 'Regras clínicas e validação rigorosa do BI angolano.' },
+            { icon: Building2, title: 'Uso institucional', desc: 'Fluxo pensado para postos e equipas de vacinação.' },
+            { icon: FileText, title: 'Registo rastreável', desc: 'Histórico de doses e cartão de vacinação consultável.' },
           ].map((item) => {
             const Icon = item.icon;
             return (
@@ -227,10 +227,10 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
       <section id="servicos" className="bg-[#F3F7FB] px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#002F5C]">Servi\u00e7os</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900">Funcionalidades ao servi\u00e7o do Programa de Vacina\u00e7\u00e3o</h2>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#002F5C]">Serviços</p>
+            <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900">Funcionalidades ao serviço do Programa de Vacinação</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">
-              Uma plataforma pr\u00e1tica para apoiar o registo, a consulta e a gest\u00e3o di\u00e1ria das actividades de vacina\u00e7\u00e3o.
+              Uma plataforma prática para apoiar o registo, a consulta e a gestão diária das actividades de vacinação.
             </p>
           </div>
 
@@ -255,10 +255,10 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
       <section id="calendario" className="border-y border-[#D7E5F2] bg-[#EEF4FA] px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_420px] lg:items-start">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#002F5C]">Calend\u00e1rio</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900">Esquema nacional de vacina\u00e7\u00e3o infantil</h2>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#002F5C]">Calendário</p>
+            <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900">Esquema nacional de vacinação infantil</h2>
             <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
-              Refer\u00eancia resumida do calend\u00e1rio aplicado não sistema. O registo não Vacina J\u00e1 respeita as regras de idade, doses e elegibilidade.
+              Referência resumida do calendário aplicado no sistema. O registo no Vacina Já respeita as regras de idade, doses e elegibilidade.
             </p>
 
             <div className="mt-8 overflow-hidden rounded-lg border border-[#D7E5F2] bg-white">
@@ -270,26 +270,26 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
               ))}
             </div>
             <p className="mt-4 text-xs leading-5 text-slate-500">
-              * Resumo informativo. A aplica\u00e7\u00e3o das vacinas deve seguir as normas e orienta\u00e7\u00f5es oficiais do Minist\u00e9rio da Sa\u00fade.
+              * Resumo informativo. A aplicação das vacinas deve seguir as normas e orientações oficiais do Ministério da Saúde.
             </p>
           </div>
 
           <div className="rounded-lg border border-[#002F5C]/10 bg-[#002F5C] p-7 text-white">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/60">Consulta ao cidad\u00e3o</p>
-            <h3 className="mt-3 text-2xl font-black tracking-tight">Consulte o cart\u00e3o de vacina\u00e7\u00e3o pelo BI</h3>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/60">Consulta ao cidadão</p>
+            <h3 className="mt-3 text-2xl font-black tracking-tight">Consulte o cartão de vacinação pelo BI</h3>
             <p className="mt-4 text-sm leading-7 text-white/75">
-              O utente pode consultar o seu cart\u00e3o de vacina\u00e7\u00e3o informando o n\u00famero do Bilhete de Identidade, de forma simples e segura.
+              O utente pode consultar o seu cartão de vacinação informando o número do Bilhete de Identidade, de forma simples e segura.
             </p>
             <button
               onClick={onConsult}
               className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-[#002F5C] transition-colors hover:bg-slate-100"
             >
-              Consultar Cart\u00e3o de Vacina\u00e7\u00e3o <ArrowRight size={16} />
+              Consultar Cartão de Vacinação <ArrowRight size={16} />
             </button>
             <div className="mt-6 space-y-3 border-t border-white/15 pt-5 text-sm text-white/75">
-              <div className="flex items-center gap-3"><ShieldCheck size={16} className="text-[#D7B04A]" /> Valida\u00e7\u00e3o do BI angolano</div>
-              <div className="flex items-center gap-3"><FileText size={16} className="text-[#D7B04A]" /> Cart\u00e3o visual pronto para impress\u00e3o</div>
-              <div className="flex items-center gap-3"><Clock size={16} className="text-[#D7B04A]" /> Consulta dispon\u00edvel a qualquer momento</div>
+              <div className="flex items-center gap-3"><ShieldCheck size={16} className="text-[#D7B04A]" /> Validação do BI angolano</div>
+              <div className="flex items-center gap-3"><FileText size={16} className="text-[#D7B04A]" /> Cartão visual pronto para impressão</div>
+              <div className="flex items-center gap-3"><Clock size={16} className="text-[#D7B04A]" /> Consulta disponível a qualquer momento</div>
             </div>
           </div>
         </div>
@@ -300,16 +300,16 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#002F5C]">Contactos</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900">Informa\u00e7\u00e3o e apoio institucional</h2>
+            <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900">Informação e apoio institucional</h2>
             <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">
-              Para acesso ao sistema, esclarecimentos operacionais ou apoio ao registo, contacte a equipa respons\u00e1vel pelo posto.
+              Para acesso ao sistema, esclarecimentos operacionais ou apoio ao registo, contacte a equipa responsável pelo posto.
             </p>
 
             <div className="mt-8 space-y-5">
               <div className="flex items-start gap-4">
                 <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#002F5C]/6 text-[#002F5C]"><MapPin size={18} /></div>
                 <div>
-                  <p className="text-sm font-semibold text-slate-900">Localiza\u00e7\u00e3o</p>
+                  <p className="text-sm font-semibold text-slate-900">Localização</p>
                   <p className="mt-1 text-sm text-slate-600">Luanda, Angola</p>
                 </div>
               </div>
@@ -317,7 +317,7 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
                 <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#002F5C]/6 text-[#002F5C]"><Phone size={18} /></div>
                 <div>
                   <p className="text-sm font-semibold text-slate-900">Telefone</p>
-                  <p className="mt-1 text-sm text-slate-600">Linha de Sa\u00fade: 150</p>
+                  <p className="mt-1 text-sm text-slate-600">Linha de Saúde: 150</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -333,7 +333,7 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
           <div className="rounded-lg border border-slate-200 bg-[#F7FAFD] p-8">
             <h3 className="text-xl font-bold text-slate-900">Acesso ao sistema</h3>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              \u00c1Área reservada para profissionais autorizados. O acesso permite registar utentes, administrar vacinas, gerir stock e emitir cart\u00f5es de vacina\u00e7\u00e3o.
+              ÁÁrea reservada para profissionais autorizados. O acesso permite registar utentes, administrar vacinas, gerir stock e emitir cartões de vacinação.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <button
@@ -346,11 +346,11 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
                 onClick={onConsult}
                 className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-[#002F5C]/30 hover:text-[#002F5C]"
               >
-                Consultar cart\u00e3o <ChevronRight size={16} />
+                Consultar cartão <ChevronRight size={16} />
               </button>
             </div>
             <div className="mt-8 border-t border-slate-200 pt-5 text-xs leading-6 text-slate-500">
-              Ao utilizar o sistema, os profissionais devem cumprir as normas internas de prote\u00e7\u00e3o de dados e as orienta\u00e7\u00f5es do Programa Ampliado de Vacina\u00e7\u00e3o.
+              Ao utilizar o sistema, os profissionais devem cumprir as normas internas de proteção de dados e as orientações do Programa Ampliado de Vacinação.
             </div>
           </div>
         </div>
@@ -359,13 +359,13 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
       <footer className="border-t border-[#D7E5F2] bg-[#EDF3F8]">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-sm text-slate-500 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div className="flex items-center gap-3">
-            <img src="/logo.jpeg" alt="Vacina J\u00e1" className="h-8 w-8 rounded object-contain" />
+            <img src="/logo.jpeg" alt="Vacina Já" className="h-8 w-8 rounded object-contain" />
             <div>
-              <p className="font-semibold text-slate-700">Vacina J\u00e1</p>
-              <p className="text-xs">Sistema Nacional de Vacina\u00e7\u00e3o</p>
+              <p className="font-semibold text-slate-700">Vacina Já</p>
+              <p className="text-xs">Sistema Nacional de Vacinação</p>
             </div>
           </div>
-          <p className="text-xs">\u00a9 {new Date().getFullYear()} Vacina J\u00e1. Todos os direitos reservados.</p>
+          <p className="text-xs">© {new Date().getFullYear()} Vacina Já. Todos os direitos reservados.</p>
         </div>
       </footer>
     </div>

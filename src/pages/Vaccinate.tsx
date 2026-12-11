@@ -194,7 +194,7 @@ export default function Vaccinate({ patientId, onComplete }: { patientId?: numbe
 
   const handleAdminister = async (vaccine: Vaccine) => {
     if (!selectedPatient) return;
-    // Validacao de seguranca não frontend (backend tambem valida)
+    // Validacao de seguranca no frontend (backend tambem valida)
     const status = getVaccineStatus(selectedPatient, vaccine, (selectedPatient as any).history || []);
     if (status.status !== 'due') {
       alert(`Administracao bloqueada: ${status.label}`);

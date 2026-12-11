@@ -314,7 +314,7 @@ export default function Stock() {
 
     const item = stock.find(s => s.nome === vacinaNome);
     if (!item) {
-      alert('Vacina não encontrada não stock atual.');
+      alert('Vacina não encontrada no stock atual.');
       return;
     }
 
@@ -361,7 +361,7 @@ export default function Stock() {
         const res = await apiFetch('/api/system/backup');
         if (!res.ok) {
           const err = await res.json().catch(() => ({}));
-          alert((err as any).error || 'Erro ao gerar backup não servidor.');
+          alert((err as any).error || 'Erro ao gerar backup no servidor.');
           return;
         }
         const blob = await res.blob();

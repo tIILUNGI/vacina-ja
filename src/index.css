@@ -25,7 +25,7 @@
   }
 }
 
-/* ── ÁÁrea de conteúdo das páginas ── */
+/* ── Área de conteúdo das páginas ── */
 .page-content {
   @apply w-full space-y-4;
 }
