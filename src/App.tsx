@@ -253,19 +253,17 @@ export default function App() {
           </div>
 
           <div className="relative z-10 p-10 xl:p-14 flex flex-col h-full">
-            <div className="flex items-center gap-4 mb-10">
-              <img src="/minsa.png" alt="MINSA" className="h-16 w-auto object-contain" />
-              <div className="h-10 w-px bg-white/20" />
-              <img src="/insignia.png" alt="República de Angola" className="h-16 w-auto object-contain" />
+            <div className="flex items-center gap-3 mb-10 opacity-90">
+              <img src="/minsa.png" alt="MINSA" className="h-10 w-auto object-contain" />
             </div>
 
             <div className="flex-1 flex flex-col justify-center max-w-md">
               <div className="flex items-center gap-4 mb-8">
-                <div className="w-16 h-16 bg-white rounded-lg flex items-center justify-center shadow-lg flex-shrink-0">
-                  <img src="/logo.jpeg" alt="Vacina Já" className="w-12 h-12 object-contain" />
+                <div className="w-12 h-12 bg-white/95 rounded-lg flex items-center justify-center shadow-sm flex-shrink-0">
+                  <img src="/logo.jpeg" alt="Vacina Já" className="w-9 h-9 object-contain" />
                 </div>
                 <div>
-                  <h1 className="text-3xl font-bold tracking-tight">Vacina Já</h1>
+                  <h1 className="text-2xl font-bold tracking-tight">Vacina Já</h1>
                   <p className="text-white/70 text-sm mt-0.5">Sistema de Gestão de Vacinação</p>
                 </div>
               </div>
