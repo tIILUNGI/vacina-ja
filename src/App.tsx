@@ -217,7 +217,7 @@ export default function App() {
     setUser(null);
     localStorage.removeItem('vacina_ja_session');
     clearSession();
-    goToSite();
+    goToApp();
   };
 
   const markNotificationRead = async (id: number) => {
