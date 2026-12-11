@@ -6,7 +6,7 @@ export interface User {
   id: number;
   username: string;
   password: string;
-  role: 'admin' | 'enfermeiro';
+  role: 'admin' | 'medico' | 'enfermeiro' | 'laboratorio';
   nome_completo: string;
   email?: string;
   created_at: string;

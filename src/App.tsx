@@ -50,7 +50,7 @@ type Page = 'dashboard' | 'patients' | 'vaccinate' | 'cards' | 'stock' | 'alerts
 interface User {
   id: number;
   username: string;
-  role: 'admin' | 'enfermeiro';
+  role: 'admin' | 'medico' | 'enfermeiro' | 'laboratorio';
   nome_completo: string;
   profile_picture?: string;
 }
@@ -253,17 +253,19 @@ export default function App() {
           </div>
 
           <div className="relative z-10 p-10 xl:p-14 flex flex-col h-full">
-            <div className="flex items-center gap-4 mb-12">
-              <img src="/minsa.png" alt="MINSA" className="h-14 w-auto object-contain brightness-0 invert" />
+            <div className="flex items-center gap-4 mb-10">
+              <img src="/minsa.png" alt="MINSA" className="h-16 w-auto object-contain" />
+              <div className="h-10 w-px bg-white/20" />
+              <img src="/insignia.png" alt="República de Angola" className="h-16 w-auto object-contain" />
             </div>
 
             <div className="flex-1 flex flex-col justify-center max-w-md">
               <div className="flex items-center gap-4 mb-8">
                 <div className="w-16 h-16 bg-white rounded-lg flex items-center justify-center shadow-lg flex-shrink-0">
-                  <img src="/logo.jpeg" alt="Vacina Jáá" className="w-12 h-12 object-contain" />
+                  <img src="/logo.jpeg" alt="Vacina Já" className="w-12 h-12 object-contain" />
                 </div>
                 <div>
-                  <h1 className="text-3xl font-bold tracking-tight">Vacina Jáá</h1>
+                  <h1 className="text-3xl font-bold tracking-tight">Vacina Já</h1>
                   <p className="text-white/70 text-sm mt-0.5">Sistema de Gestão de Vacinação</p>
                 </div>
               </div>
@@ -319,7 +321,7 @@ export default function App() {
           <div className="lg:hidden flex items-center gap-3 mb-8 self-start">
             <img src="/minsa.png" alt="MINSA" className="h-10 w-auto object-contain" />
             <div className="h-6 w-px bg-slate-300" />
-            <img src="/logo.jpeg" alt="Vacina Jáá" className="h-8 w-8 object-contain rounded" />
+            <img src="/logo.jpeg" alt="Vacina Já" className="h-8 w-8 object-contain rounded" />
           </div>
 
           <motion.div
@@ -412,7 +414,7 @@ export default function App() {
               <FirstAccessForm onBack={() => setLoginMode('login')} onSuccess={(username) => { setTempUsername(username); setLoginMode('login'); }} />
             )}
 
-            {loginMode === 'register' && (
+            {false && loginMode === 'register' && (
               <RegisterForm onBack={() => setLoginMode('login')} />
             )}
           </motion.div>
@@ -484,11 +486,11 @@ export default function App() {
         <div className={`px-4 py-5 border-b border-white/10 ${!isSidebarOpen ? 'flex justify-center' : ''}`}>
           <div className={`flex items-center gap-3 ${!isSidebarOpen ? 'justify-center' : ''}`}>
             <div className="w-10 h-10 bg-white rounded-md flex-shrink-0 flex items-center justify-center overflow-hidden">
-              <img src="/logo.jpeg" alt="Vacina Jáá" className="w-7 h-7 object-contain" />
+              <img src="/logo.jpeg" alt="Vacina Já" className="w-7 h-7 object-contain" />
             </div>
             {isSidebarOpen && (
               <div className="flex flex-col min-w-0">
-                <span className="font-bold text-sm text-white truncate">Vacina Jáá</span>
+                <span className="font-bold text-sm text-white truncate">Vacina Já</span>
                 <span className="text-[10px] text-white/50 font-medium truncate">MINSA · Angola</span>
               </div>
             )}
@@ -561,7 +563,7 @@ export default function App() {
             </button>
             <div>
               <div className="breadcrumb hidden sm:flex">
-                <span>Vacina Jáá</span>
+                <span>Vacina Já</span>
                 <ChevronRight size={14} />
                 <span className="breadcrumb-active">{menuItems.find(m => m.id === activePage)?.label}</span>
               </div>

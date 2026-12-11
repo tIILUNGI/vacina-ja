@@ -73,10 +73,10 @@ export default function ConsultaCartao({ onBack, onEnter }: ConsultaCartaoProps)
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-slate-50">
-              <img src="/logo.jpeg" alt="Vacina Jááá" className="h-10 w-10 object-contain" />
+              <img src="/logo.jpeg" alt="Vacina Já" className="h-10 w-10 object-contain" />
             </div>
             <div>
-              <p className="text-base font-black tracking-tight text-[#002F5C]">VACINA JÁÁÁ</p>
+              <p className="text-base font-black tracking-tight text-[#002F5C]">VACINA JÁ</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Consulta de Cartão</p>
             </div>
           </div>
@@ -85,7 +85,7 @@ export default function ConsultaCartao({ onBack, onEnter }: ConsultaCartaoProps)
               <ArrowLeft size={16} /> Voltar ao site
             </button>
             <button onClick={onEnter} className="hidden sm:inline-flex items-center gap-2 rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-[#002F5C]/30 hover:text-[#002F5C]">
-              ÁÁÁrea reservada
+              Área reservada
             </button>
           </div>
         </div>

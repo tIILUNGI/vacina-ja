@@ -216,7 +216,7 @@ export default function Reports() {
     doc.setTextColor(255, 255, 255);
     doc.setFontSize(22);
     doc.setFont('helvetica', 'bold');
-    doc.text('VACINA JÁÁ - ANGOLA', 105, 19, { align: 'center' });
+    doc.text('VACINA JÁ - ANGOLA', 105, 19, { align: 'center' });
     doc.setFontSize(11);
     doc.text(`RELATÓRIO: ${reportTypes.find(r => r.id === activeReport)?.title.toUpperCase()}`, 105, 29, { align: 'center' });
 
@@ -266,7 +266,7 @@ export default function Reports() {
 
     doc.setTextColor(150, 150, 150);
     doc.setFontSize(8);
-    doc.text('Documento gerado automaticamente pelo sistema Vacina Jáá.', 105, 290, { align: 'center' });
+    doc.text('Documento gerado automaticamente pelo sistema Vacina Já.', 105, 290, { align: 'center' });
     doc.save(`relatorio_${activeReport}_${new Date().toISOString().split('T')[0]}.pdf`);
   };
 

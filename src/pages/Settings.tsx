@@ -81,7 +81,7 @@ export default function Settings() {
       <div className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center">
         <div>
           <h2 className="section-title text-lg">Gestão de Utilizadores</h2>
-          <p className="page-subtitle">Controle quem tem acesso ao sistema Vacina Jáá.</p>
+          <p className="page-subtitle">Controle quem tem acesso ao sistema Vacina Já.</p>
         </div>
         <button 
           onClick={() => {
@@ -211,6 +211,8 @@ export default function Settings() {
                   <label className="form-label">Cargo / Função</label>
                   <select name="role" defaultValue={editingUser?.role || 'enfermeiro'} required className="input-field">
                     <option value="enfermeiro">Enfermeiro</option>
+                  <option value="medico">M?dico</option>
+                  <option value="laboratorio">Laborat?rio</option>
                     <option value="admin">Administrador</option>
                   </select>
                 </div>

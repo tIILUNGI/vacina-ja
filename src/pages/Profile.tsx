@@ -157,7 +157,7 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
       doc.setFontSize(8);
       doc.text('Instituto Nacional de Saúde Pública', margin + 32, 34);
 
-      // System Logo (Vacina Jáá - right side)
+      // System Logo (Vacina Já - right side)
       try {
         const logo = '/logo.jpeg';
         doc.addImage(logo, 'JPEG', pageWidth - margin - 30, 12, 30, 26);
@@ -173,7 +173,7 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
       // System title (right side)
       doc.setFontSize(12);
       doc.setFont('helvetica', 'bold');
-      doc.text('VACINA JÁÁ', pageWidth - margin - 15, 42, { align: 'center' });
+      doc.text('VACINA JÁ', pageWidth - margin - 15, 42, { align: 'center' });
       doc.setFontSize(7);
       doc.setFont('helvetica', 'normal');
       doc.text('Sistema de Vacinação', pageWidth - margin - 15, 47, { align: 'center' });
@@ -374,7 +374,7 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
         doc.setFontSize(8);
         doc.setTextColor(150, 150, 150);
         doc.text(
-          `Página ${i} de ${pageCount} | Vacina Jáá - Sistema de Vacinação`,
+          `Página ${i} de ${pageCount} | Vacina Já - Sistema de Vacinação`,
           pageWidth / 2,
           doc.internal.pageSize.getHeight() - 10,
           { align: 'center' }

@@ -333,7 +333,7 @@ export default function Landing({ onEnter, onConsult }: LandingProps) {
           <div className="rounded-lg border border-slate-200 bg-[#F7FAFD] p-8">
             <h3 className="text-xl font-bold text-slate-900">Acesso ao sistema</h3>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              ÁÁrea reservada para profissionais autorizados. O acesso permite registar utentes, administrar vacinas, gerir stock e emitir cartões de vacinação.
+              Área reservada para profissionais autorizados. O acesso permite registar utentes, administrar vacinas, gerir stock e emitir cartões de vacinação.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <button
