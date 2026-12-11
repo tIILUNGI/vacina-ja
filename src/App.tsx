@@ -494,7 +494,7 @@ export default function App() {
         </div>
 
         {/* Navegação */}
-        <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+        <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {isSidebarOpen && (
             <p className="text-[10px] font-semibold text-white/40 uppercase tracking-wider px-3 mb-2">Menu Principal</p>
           )}
