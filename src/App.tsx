@@ -304,11 +304,12 @@ export default function App() {
             </div>
 
             <div className="border-t border-white/20 pt-6 mt-8">
-              <p className="text-xs text-white/50 leading-relaxed">
+              <div className="mt-auto pt-10">
+              <div className="flex items-center gap-3 mb-3 opacity-30">
+                <img src="/minsa.png" alt="MINSA" className="h-7 w-auto object-contain grayscale" />
+              </div>
+              <p className="text-[11px] text-white/35 leading-relaxed">
                 República de Angola · Ministério da Saúde
-              </p>
-              <p className="text-xs text-white/40 mt-1">
-                Sistema de Vacinação Nacional
               </p>
             </div>
           </div>

@@ -660,7 +660,13 @@ export default function Patients() {
                             : 'bg-sky-50 text-sky-700 border-sky-200'
                       }`}>
                         {biLookup.status === 'success' ? <BadgeCheck size={15} className="mt-0.5 flex-shrink-0" /> : <AlertCircle size={15} className="mt-0.5 flex-shrink-0" />}
-                        <span>{biLookup.message}</span>
+                        <span>
+                                  {biLookup.message.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
+                                    /^https?:\/\//.test(part)
+                                      ? <a key={i} href={part} target="_blank" rel="noreferrer" className="underline font-medium break-all">Portal do Contribuinte (AGT)</a>
+                                      : <span key={i}>{part}</span>
+                                  )}
+                                </span>
                       </div>
                     )}
                   </div>
