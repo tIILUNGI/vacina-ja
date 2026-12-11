@@ -1,0 +1,848 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Identidade MINSA / Governão de Angola */
+  --color-brand-primary: #0066A1;
+  --color-brand-primary-dark: #004A7A;
+  --color-brand-primary-darker: #003D6B;
+  --color-brand-secondary: #7BC1E4;
+  --color-brand-accent: #C8960C;
+  --color-brand-accent-light: #F5EDD6;
+  --color-brand-bg: #F0F4F8;
+  --color-brand-surface: #FFFFFF;
+  --color-sidebar: #003D6B;
+  --color-sidebar-hover: #004A7A;
+  --color-sidebar-active: #0066A1;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-slate-800 font-sans min-h-screen antialiased;
+  }
+}
+
+/* ── ÁÁrea de conteúdo das páginas ── */
+.page-content {
+  @apply w-full space-y-4;
+}
+.glass {
+  @apply bg-white/90 backdrop-blur-sm border border-slate-200/80 shadow-sm;
+}
+
+.card {
+  @apply bg-white rounded-lg border border-slate-200 shadow-sm p-4 md:p-5;
+}
+
+.card-header {
+  @apply flex items-center justify-between pb-3 mb-4 border-b border-slate-100;
+}
+
+.section-title {
+  @apply text-base font-semibold text-slate-800 tracking-tight;
+}
+
+.page-subtitle {
+  @apply text-sm text-slate-500 font-normal;
+}
+
+/* ── Botões ── */
+.btn-primary {
+  @apply bg-brand-primary hover:bg-brand-primary-dark text-white px-5 py-2.5 rounded-md transition-colors font-semibold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply bg-white border border-slate-300 hover:bg-slate-50 hover:border-brand-primary/40 text-brand-primary-dark px-5 py-2.5 rounded-md transition-colors font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98];
+}
+
+.btn-danger {
+  @apply bg-white border border-rose-200 hover:bg-rose-50 text-rose-700 px-5 py-2.5 rounded-md transition-colors font-semibold text-sm flex items-center justify-center gap-2;
+}
+
+/* ── Formulários ── */
+.input-field {
+  @apply w-full py-2.5 ps-4 pe-4 bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary outline-none transition-all text-sm font-normal placeholder:text-slate-400;
+}
+
+.input-group {
+  @apply relative;
+}
+
+.input-group .input-icon {
+  @apply absolute inset-y-0 left-0 flex items-center ps-3 text-slate-400 pointer-events-none z-10;
+}
+
+.input-group .input-field {
+  padding-left: 2.75rem;
+}
+
+.input-group.has-action-right .input-field {
+  padding-right: 2.75rem;
+}
+
+.input-action-right {
+  @apply absolute inset-y-0 right-0 flex items-center pe-3 text-slate-400 hover:text-slate-600 z-10;
+}
+
+.form-label {
+  @apply block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5;
+}
+
+/* ── Badges institucionais ── */
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold;
+}
+
+.badge-primary {
+  @apply bg-brand-primary/10 text-brand-primary-dark;
+}
+
+.badge-success {
+  @apply bg-emerald-50 text-emerald-700 border border-emerald-200;
+}
+
+.badge-warning {
+  @apply bg-amber-50 text-amber-800 border border-amber-200;
+}
+
+.badge-danger {
+  @apply bg-rose-50 text-rose-700 border border-rose-200;
+}
+
+/* ── Tabelas corporativas ── */
+.table-corporate {
+  @apply w-full text-sm;
+}
+
+.table-corporate thead {
+  @apply bg-slate-50 border-b border-slate-200;
+}
+
+.table-corporate th {
+  @apply px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wide;
+}
+
+.table-corporate td {
+  @apply px-4 py-3 border-b border-slate-100 text-slate-700;
+}
+
+.table-corporate tbody tr:hover {
+  @apply bg-slate-50/80;
+}
+
+/* ── Staté cards ── */
+.stat-card {
+  @apply bg-white rounded-lg border border-slate-200 shadow-sm p-4 flex items-center gap-3 hover:shadow-md transition-shadow;
+}
+
+.stat-icon {
+  @apply w-12 h-12 rounded-md flex items-center justify-center text-white flex-shrink-0;
+}
+
+.stat-icon-primary {
+  @apply bg-brand-primary;
+}
+
+.stat-icon-success {
+  @apply bg-emerald-600;
+}
+
+.stat-icon-warning {
+  @apply bg-amber-600;
+}
+
+.stat-icon-danger {
+  @apply bg-rose-600;
+}
+
+/* ── Menu lateral institucional ── */
+.nav-item {
+  @apply w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors;
+}
+
+.nav-item-active {
+  @apply bg-white/15 text-white border-l-[3px] border-brand-accent pl-[calc(0.75rem-3px)];
+}
+
+.nav-item-inactive {
+  @apply text-white/70 hover:bg-white/10 hover:text-white border-l-[3px] border-transparent;
+}
+
+/* ── Tabs corporativas ── */
+.tab-bar {
+  @apply flex gap-1 border-b border-slate-200 mb-6;
+}
+
+.tab-item {
+  @apply px-4 py-2.5 text-sm font-medium text-slate-500 border-b-2 border-transparent -mb-px transition-colors hover:text-brand-primary;
+}
+
+.tab-item-active {
+  @apply text-brand-primary border-brand-primary font-semibold;
+}
+
+/* ── Login institucional ── */
+.login-panel-left {
+  @apply hidden lg:flex lg:w-[45%] xl:w-[42%] flex-col justify-between bg-gradient-to-br from-brand-primary-darker via-brand-primary-dark to-brand-primary text-white relative overflow-hidden;
+}
+
+.login-panel-right {
+  @apply flex-1 flex flex-col items-center justify-center bg-brand-bg p-6 md:p-10;
+}
+
+.login-form-card {
+  @apply w-full max-w-md bg-white rounded-lg border border-slate-200 shadow-lg p-8;
+}
+
+/* ── Header institucional ── */
+.app-header {
+  @apply h-16 bg-white border-b border-slate-200 sticky top-0 z-40 px-6 lg:px-8 flex items-center justify-between;
+}
+
+.breadcrumb {
+  @apply flex items-center gap-2 text-sm text-slate-500;
+}
+
+.breadcrumb-active {
+  @apply text-slate-800 font-semibold;
+}
+
+/* ── Ações rápidas ── */
+.action-card {
+  @apply flex items-center gap-4 p-4 bg-white border border-slate-200 rounded-lg hover:border-brand-primary/30 hover:shadow-sm transition-all text-left;
+}
+
+.action-icon {
+  @apply w-10 h-10 rounded-md flex items-center justify-center text-white flex-shrink-0 bg-brand-primary transition-colors;
+}
+
+.action-card:hover .action-icon {
+  @apply bg-brand-primary-dark;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
+}
+
+/* ============================================================
+   CARTO DE VACINAóO  modelo MINSA (frente)
+   ============================================================ */
+.vc-canvas {
+  width: 1123px;
+  height: 794px;
+  background: #ffffff;
+  color: #0f172a;
+  overflow: hidden;
+  font-family: "Source Sans 3", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.vc-sheet {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.vc-banner {
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 0.055em;
+  background: linear-gradient(180deg, #f26a2b 0%, #e8481c 100%);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+.vc-ident {
+  display: flex;
+  height: 34px;
+  margin-top: 5px;
+  border: 1.5px solid #7fc3e8;
+  border-radius: 3px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.vc-ident-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  min-width: 0;
+}
+
+.vc-ident-name {
+  flex: 1;
+}
+
+.vc-ident-dob {
+  width: 35%;
+  border-left: 1.5px solid #7fc3e8;
+}
+
+.vc-ident-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0b5aa5;
+  white-space: nowrap;
+}
+
+.vc-ident-value {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vc-dob {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.vc-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 20px;
+  padding: 0 3px;
+  margin-top: 2px;
+  font-size: 8.4px;
+  color: #475569;
+  flex-shrink: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.vc-meta b {
+  color: #0b5aa5;
+  font-weight: 800;
+}
+
+.vc-meta-right {
+  margin-left: auto;
+  font-weight: 800;
+  color: #0b5aa5;
+}
+
+.vc-main {
+  flex: 1;
+  min-height: 0;
+  margin-top: 4px;
+  display: grid;
+  grid-template-columns: 63.5% 1fr;
+  gap: 8px;
+}
+
+.vc-left,
+.vc-right {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.vc-section-title {
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.015em;
+  background: linear-gradient(180deg, #3b9ad6 0%, #1f7fc4 100%);
+  border: 1px solid #1a6ea9;
+  border-radius: 3px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vc-section-title-small {
+  height: 19px;
+  line-height: 19px;
+  font-size: 9.2px;
+  margin-top: 3px;
+}
+
+.vc-calendar {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  margin-top: 3px;
+  border: 1.5px solid #8ecbea;
+  border-radius: 3px;
+  overflow: hidden;
+  flex-shrink: 0;
+  min-height: 0;
+  background: #ffffff;
+}
+
+.vc-age-col {
+  display: flex;
+  flex-direction: column;
+  background: #dff1fb;
+  border-right: 1px solid #8ecbea;
+}
+
+.vc-age-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.05;
+  font-weight: 900;
+  color: #0b5aa5;
+  border-bottom: 1px solid #a9d8ef;
+  flex-shrink: 0;
+}
+
+.vc-age-cell:last-child {
+  border-bottom: 0;
+}
+
+.vc-h-1 { height: 100px; }
+.vc-h-2 { height: 84px; }
+.vc-h-3 { height: 84px; }
+.vc-h-4 { height: 64px; }
+.vc-h-5 { height: 84px; }
+.vc-h-6 { height: 84px; }
+
+.vc-rows {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.vc-row {
+  display: flex;
+  flex-shrink: 0;
+  border-bottom: 1.5px solid #b9e0f4;
+  min-width: 0;
+}
+
+.vc-row:last-child {
+  border-bottom: 0;
+}
+
+.vc-cell {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 5px;
+  border-right: 1px solid #cfe9f7;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.vc-cell:last-child {
+  border-right: 0;
+}
+
+.vc-cell-empty {
+  background: #ffffff;
+}
+
+.vc-vaccine-top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.vc-star {
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.18));
+}
+
+.vc-badge {
+  display: inline-block;
+  border: 1.5px solid;
+  border-radius: 999px;
+  font-size: 8px;
+  line-height: 1.1;
+  font-weight: 900;
+  padding: 1.5px 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vc-badge-small {
+  font-size: 7px;
+  padding: 1px 5px;
+}
+
+.vc-vaccine-name {
+  font-size: 10px;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+
+.vc-lote {
+  font-size: 7.2px;
+  line-height: 1.2;
+  color: #334155;
+  margin-top: 1.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+
+.vc-lote b {
+  color: #0b51d8;
+  font-size: 7.6px;
+  font-weight: 700;
+}
+
+.vc-warning {
+  flex: 1.12;
+  margin: 4px;
+  border-radius: 3px;
+  background: #e23b2e;
+  color: #ffffff;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.vc-warning-title {
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.02em;
+  margin-bottom: 3px;
+}
+
+.vc-warning-text {
+  font-size: 9px;
+  line-height: 1.28;
+  font-weight: 600;
+}
+
+.vc-other-title {
+  margin-top: 5px;
+}
+
+.vc-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 7.5px;
+  background: #ffffff;
+}
+
+.vc-table th {
+  background: #e7f6fd;
+  color: #0b5aa5;
+  font-weight: 800;
+  border: 1px solid #a9d8ef;
+  padding: 2px 3px;
+  text-align: left;
+}
+
+.vc-table td {
+  border: 1px solid #cfe9f7;
+  padding: 1px 3px;
+  height: 16px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #0f172a;
+}
+
+.vc-table tbody tr:nth-child(even) td {
+  background: #f4fbff;
+}
+
+.vc-other-table {
+  flex-shrink: 0;
+}
+
+.vc-other-table th:nth-child(1) { width: 50%; }
+.vc-other-table th:nth-child(2) { width: 25%; }
+.vc-other-table th:nth-child(3) { width: 25%; }
+
+.vc-footer-note {
+  margin-top: 2px;
+  font-size: 6.8px;
+  line-height: 1.2;
+  color: #64748b;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.vc-info-box {
+  border: 2px solid #2d8dd1;
+  border-radius: 3px;
+  background: #f4fbff;
+  padding: 5px 7px;
+  font-size: 8.4px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: #0f172a;
+  flex-shrink: 0;
+}
+
+.vc-booster {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 4px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.vc-booster-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.vc-booster-item {
+  border: 1px solid #d7eaf5;
+  border-radius: 3px;
+  padding: 2px 3px;
+  background: #ffffff;
+}
+
+.vc-booster-head {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.vc-booster-name {
+  font-size: 8.4px;
+  line-height: 1.05;
+  font-weight: 900;
+}
+
+.vc-booster-age {
+  font-size: 6.7px;
+  line-height: 1.15;
+  color: #475569;
+}
+
+.vc-booster-lote {
+  font-size: 6.5px;
+  line-height: 1.18;
+  color: #334155;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vc-booster-lote b {
+  color: #0b51d8;
+  font-weight: 700;
+}
+
+.vc-booster-right {
+  min-width: 0;
+}
+
+.vc-booster-table th {
+  font-size: 6.6px;
+  text-align: center;
+  padding: 2px 1px;
+  line-height: 1.1;
+}
+
+.vc-booster-table td {
+  height: 15px;
+  font-size: 7px;
+  text-align: center;
+  padding: 0 1px;
+}
+
+.vc-booster-table .vc-booster-age-cell {
+  font-weight: 800;
+  color: #0b5aa5;
+  background: #eaf7fe !important;
+  text-align: left !important;
+  padding-left: 4px !important;
+}
+
+.vc-consult-table {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.vc-consult-table th {
+  font-size: 7.5px;
+  text-align: center;
+}
+
+.vc-consult-table td {
+  height: 24px;
+}
+
+.vc-col-date { width: 19%; }
+.vc-col-tech { width: 24%; }
+
+.vc-mosquito-title {
+  margin-top: 5px;
+}
+
+.vc-mosquito-table th {
+  text-align: center;
+}
+
+.vc-mosquito-table td {
+  height: 15px;
+  text-align: center;
+}
+
+/* Modal do cartão */
+.vc-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(2, 6, 23, 0.68);
+  backdrop-filter: blur(4px);
+  padding: 18px;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.vc-modal-panel {
+  width: min(1180px, 100%);
+  background: #e8eef5;
+  border-radius: 12px;
+  box-shadow: 0 30px 90px rgba(2, 6, 23, 0.45);
+  padding: 12px;
+}
+
+.vc-modal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 10px;
+}
+
+.vc-modal-hint {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #dbe5ee;
+  border-radius: 6px;
+  padding: 6px 9px;
+  margin-bottom: 10px;
+}
+
+.vc-card-scale {
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 4px;
+}
+
+.vc-card-scale-inner {
+  will-change: transform;
+}
+
+@media (max-width: 640px) {
+  .vc-modal-overlay { padding: 8px; }
+  .vc-modal-panel { padding: 8px; }
+  .vc-modal-toolbar { flex-direction: column; align-items: stretch; }
+  .vc-modal-toolbar > div:last-child { justify-content: flex-end; }
+}
+
+/* Impressão: somente o cartão activo, A4 horizontal */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 297mm;
+    height: 210mm;
+    background: #ffffff !important;
+  }
+
+  body.vc-printing * {
+    visibility: hidden !important;
+  }
+
+  body.vc-printing .vc-print-active,
+  body.vc-printing .vc-print-active * {
+    visibility: visible !important;
+  }
+
+  body.vc-printing .vc-print-active {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 1123px !important;
+    height: 794px !important;
+    margin: 0 !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  body.vc-printing .vc-card-scale {
+    width: 1123px !important;
+    height: 794px !important;
+    overflow: visible !important;
+  }
+
+  body.vc-printing .vc-card-scale-inner {
+    transform: none !important;
+    width: 1123px !important;
+    height: 794px !important;
+  }
+
+  body.vc-printing .vc-no-print {
+    display: none !important;
+  }
+
+  body.vc-printing .vc-modal-overlay,
+  body.vc-printing .vc-modal-panel {
+    position: static !important;
+    inset: auto !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    backdrop-filter: none !important;
+  }
+}
