@@ -253,9 +253,7 @@ export default function App() {
           </div>
 
           <div className="relative z-10 p-10 xl:p-14 flex flex-col h-full">
-            <div className="flex items-center gap-3 mb-10 opacity-90">
-              <img src="/minsa.png" alt="MINSA" className="h-10 w-auto object-contain" />
-            </div>
+
 
             <div className="flex-1 flex flex-col justify-center max-w-md">
               <div className="flex items-center gap-4 mb-8">
@@ -304,7 +302,6 @@ export default function App() {
             </div>
 
             <div className="border-t border-white/20 pt-6 mt-8">
-              <div className="mt-auto pt-10">
               <div className="flex items-center gap-3 mb-3 opacity-30">
                 <img src="/minsa.png" alt="MINSA" className="h-7 w-auto object-contain grayscale" />
               </div>
