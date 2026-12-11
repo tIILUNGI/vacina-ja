@@ -1,68 +1,100 @@
 # Vacina Já — Frontend (Web)
 
-Interface React 19 + Vite + Tailwind para o sistema **Vacina Já** (MINSA/Angola).
-Consome a API do backend (pasta `backend/`, deploy no Render). Esta pasta é a **única** necessária para o frontend na Vercel.
+Interface web do sistema **Vacina Já** (gestão de vacinação, contexto Angola/MINSA).
+
+- **Stack:** React 19 + Vite + TypeScript + Tailwind CSS
+- **Deploy alvo:** Vercel
+- **Backend:** consome a API do repositório `vacinaja-BackEnde` (Render)
+
+## O que inclui
+
+- **Site público (corporativo):** página inicial institucional (`/`)
+- **Consulta pública do cartão por BI:** `/consultar` (sem login)
+- **Aplicação interna (área reservada):** `/app` (login)
+- **Cartão de vacinação visual:** impressão/PDF (A4 paisagem) com histórico real
+- **Módulos:** Dashboard, Pacientes, Vacinação, Stock, Relatórios, Alertas, Definições, Perfil
+
+## Rotas
+
+| Rota | Acesso | Descrição |
+|---|---|---|
+| `/` | público | Site institucional (landing) |
+| `/consultar` | público | Consulta do cartão de vacinação por BI |
+| `/app` | reservado | Login e aplicação interna |
+| `/entrar` | reservado | Alias para `/app` |
+
+## Requisitos
+
+- Node.js 20+
 
 ## Executar localmente
 
 ```bash
 npm install
-copy .env.example .env
-# editar VITE_API_BASE_URL para a API local ou Render
+cp .env.example .env
+# editar .env com a URL do backend
 npm run dev
 ```
 
-- App local: `http://localhost:5173`
-- Build: `npm run build` → pasta `dist`
-- Verificação de tipos: `npm run lint` (`tsc --noEmit`)
+- App: `http://localhost:5173`
+- Build: `npm run build`
+- Typecheck: `npm run lint`
 
 ## Variáveis de ambiente
 
-| Variável | Descrição |
-| --- | --- |
-| `VITE_API_BASE_URL` | URL pública do backend, sem barra final. Ex.: `https://vacina-ja-api.onrender.com`. |
+Cria um `.env` (ou configura na Vercel):
 
-> Sem `VITE_API_BASE_URL`, a aplicação entra em **modo offline/localStorage** (apenas demonstração).
-> Com `VITE_API_BASE_URL` definido, todos os dados vêm da API e os erros são mostrados ao utilizador
-> (não há sucesso falso quando o servidor está indisponível).
+```env
+VITE_API_BASE_URL=http://localhost:3001
+```
 
-## Deploy na Vercel
+| Variável | Obrigatória | Descrição |
+|---|---:|---|
+| `VITE_API_BASE_URL` | sim (produção) | URL pública do backend (Render), **sem barra final**. Ex.: `https://sua-api.onrender.com` |
 
-1. Importe o repositório e defina **Root Directory** = `frontend`.
-2. Framework: **Vite** (detetado automaticamente).
-3. Build Command: `npm run build`
-4. Output Directory: `dist`
-5. Environment Variables:
-   - `VITE_API_BASE_URL=https://SUA-API.onrender.com`
-6. O `vercel.json` incluído já configura o rewrite SPA (`/* → /index.html`) e cabeçalhos de segurança.
+> **Importante:** variáveis `VITE_*` são aplicadas no **build**. Se alterar na Vercel, é necessário **Redeploy**.
+>
+> Sem `VITE_API_BASE_URL`, o frontend entra em modo local/offline (apenas demonstração). Em produção, configure sempre a URL da API.
 
-Depois de alterar `VITE_API_BASE_URL`, faça **Redeploy** (as variáveis Vite são incorporadas no build).
+## Deploy na Vercel (passo a passo)
 
-## Funcionalidades
+1. Na Vercel, clica **Add New… → Project** e importa o repositório `vacina-ja`.
+2. Configura o projeto:
+   - **Framework Preset:** Vite
+   - **Root Directory:** `.` (raiz do repo) / ou `frontend` se usar monorepo
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+3. Em **Environment Variables**, adiciona:
+   - `VITE_API_BASE_URL` = `https://SUA-API.onrender.com`
+4. Clica **Deploy**.
+5. Depois do deploy, copia o domínio da Vercel (ex.: `https://vacina-ja.vercel.app`) e configura no backend (Render):
+   - `CORS_ORIGIN=https://vacina-ja.vercel.app`
+6. Se alterares `VITE_API_BASE_URL` depois, faz **Redeploy**.
 
-- **Login / Registo / Primeiro Acesso / Recuperação de password** (via API).
-- **Pacientes**: cadastro com validação estrita do BI angolano, pesquisa por nome/BI,
-  consulta automática de BI/NIF ("Consultar BI") com preenchimento de nome, nascimento, sexo,
-  província, localidade e contacto; edição, eliminação e histórico.
-- **Vacinação**: pesquisa de paciente, calendário PAV/MINSA, bloqueio de vacinas de gravidez
-  para homens e crianças, bloqueio de Rotavírus fora do prazo, BCG ≥ 1 ano, etc.
-- **Stock**: entrada por frascos/lote/validade, histórico, saídas/desperdício e alertas.
-- **Painel**: estatísticas reais, vacinações do dia e stock calculados no servidor.
-- **Alertas**: stock zero/baixo, validade próxima e frascos abertos expirados (servidor).
-- **Relatórios**: diário, mensal, histórico por paciente, saídas/desperdício e cobertura,
-  com impressão e exportação PDF.
-- **Definições**: gestão de utilizadores (admin) e perfil.
+O ficheiro `vercel.json` já inclui rewrite SPA (`/* -> /index.html`) para as rotas `/consultar` e `/app` funcionarem corretamente.
 
-## Regras do BI angolano no frontend
+## Backend (Render) — resumo de ligação
 
-O ficheiro `src/utils/angola.ts` implementa a mesma regra do backend:
+O frontend espera um backend com:
+- `GET /api/health`
+- autenticação via header `x-user-id`
+- consulta pública `GET /api/public/cartao/:bi`
 
-- 14 caracteres = `9 dígitos + 2 letras MAIÚSCULAS da província + 3 dígitos`.
-- Exemplo válido: `006151112LA041`.
-- Letras minúsculas, espaços, hífens, acentos ou símbolos são rejeitados com
-  “Número do bilhete incorrecto”.
+No backend (Render), define:
+- `CORS_ORIGIN` com o domínio real da Vercel
+- `DATABASE_PATH=/var/data/vacina_ja.db` (com Disk)
 
-## Segurança
+## Credenciais padrão (ambiente inicial)
 
-- O frontend envia o cabeçalho `x-user-id` com o utilizador autenticado.
-- Nunca coloque `NIF_LOOKUP_API_KEY` nem outras chaves secretas no frontend; ficam apenas no Render.
+- `admin` / `admin123` (ou o valor definido em `ADMIN_DEFAULT_PASSWORD` no backend)
+- `enfermeiro` / `pav123` (ou o valor definido em `ENFERMEIRO_DEFAULT_PASSWORD` no backend)
+
+> Altere as passwords padrão em produção.
+
+## Validação de BI (frontend)
+
+O frontend valida o BI no formato angolano antes de consultar/registar:
+- `9 dígitos + 2 letras maiúsculas + 3 dígitos` (14 caracteres)
+- Exemplo: `006151112LA041`
+
+A validação final e as regras de negócio são aplicadas pelo backend.
