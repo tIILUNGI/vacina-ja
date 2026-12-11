@@ -28,7 +28,7 @@ import apiFetch, { isOffline } from '../utils/api';
 import { motion, AnimatePresence } from 'motion/react';
 import { Patient, Administration, calculateAge, getVaccineStatus, Vaccine } from '../utils/vaccineRules';
 import { localStorageService, Patient as LocalPatient, Vaccination } from '../utils/localStorage';
-import { validateAngolanBI, detectProvincia, PROVINCIAS_BI } from '../utils/angola';
+import { validateAngolanBI, detectProvincia, PROVINCIAS, getMunicipios } from '../utils/angola';
 import VaccinationCardModal from '../components/VaccinationCardModal';
 
 export default function Patients() {
@@ -52,6 +52,7 @@ export default function Patients() {
     numero_identificacao: '',
     localidade: '',
     provincia: '',
+    municipio: '',
     contacto_responsavel: '',
     gravida: false,
   });
@@ -81,6 +82,7 @@ export default function Patients() {
         numero_identificacao: editingPatient?.numero_identificacao || '',
         localidade: editingPatient?.localidade || '',
         provincia: editingPatient?.provincia || '',
+    municipio: (editingPatient as any)?.municipio || (editingPatient as any)?.localidade || '',
         contacto_responsavel: editingPatient?.contacto_responsavel || '',
         gravida: !!editingPatient?.gravida,
       });
@@ -276,6 +278,7 @@ export default function Patients() {
         sexo: (p.sexo === 'M' || p.sexo === 'F') ? p.sexo : prev.sexo,
         localidade: p.localidade || prev.localidade,
         provincia: p.provincia || prev.provincia || data.provincia_detectada || detectProvincia(bi) || '',
+          municipio: (p as any).municipio || (p as any).localidade || prev.municipio || '',
         contacto_responsavel: p.contacto_responsavel || prev.contacto_responsavel,
       }));
       setFormErrors(prev => {
@@ -307,6 +310,7 @@ export default function Patients() {
       numero_identificacao: formData.numero_identificacao.trim(),
       localidade: formData.localidade.trim(),
       provincia: formData.provincia.trim(),
+      municipio: (formData.municipio || '').trim(),
       contacto_responsavel: formData.contacto_responsavel.trim(),
       gravida: formData.gravida ? 1 : 0,
       data_parto: null
@@ -677,16 +681,29 @@ export default function Patients() {
                   </div>
                   <div className="space-y-2">
                     <label className="form-label">Província</label>
-                    <input
+                    <select
                       value={formData.provincia}
-                      onChange={e => setFormData({...formData, provincia: e.target.value})}
+                      onChange={e => setFormData({...formData, provincia: e.target.value, municipio: ''})}
                       className="input-field"
-                      placeholder="Ex: Luanda"
-                      list="provincias-angola"
-                    />
-                    <datalist id="provincias-angola">
-                      {Array.from(new Set(Object.values(PROVINCIAS_BI))).map(p => <option key={p} value={p} />)}
-                    </datalist>
+                    >
+                      <option value="">Selecionar província...</option>
+                      {PROVINCIAS.map(p => <option key={p} value={p}>{p}</option>)}
+                    </select>
+                  </div>
+                  <div className="space-y-2">
+                    <label className="form-label">Município</label>
+                    <select
+                      value={formData.municipio}
+                      onChange={e => setFormData({...formData, municipio: e.target.value})}
+                      className="input-field"
+                      disabled={!formData.provincia}
+                    >
+                      <option value="">{formData.provincia ? 'Selecionar município...' : 'Selecione primeiro a província'}</option>
+                      {getMunicipios(formData.provincia).map(m => <option key={m} value={m}>{m}</option>)}
+                      {formData.municipio && !getMunicipios(formData.provincia).includes(formData.municipio) && (
+                        <option value={formData.municipio}>{formData.municipio}</option>
+                      )}
+                    </select>
                   </div>
                   <div className="space-y-2">
                     <label className="form-label">Contacto Telefónico</label>

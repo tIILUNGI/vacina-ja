@@ -139,7 +139,7 @@ export default function App() {
       }
     } catch (e) {
       console.error('Error loading user from localStorage:', e);
-      localStorage.removeItem('vacina_ja_user');
+      localStorage.removeItem('vacina_ja_session');
     }
     return () => { mounted = false; };
   }, []);
@@ -177,7 +177,7 @@ export default function App() {
         const data = await res.json().catch(() => ({}));
         if (res.ok) {
           setUser(data);
-          localStorage.setItem('vacina_ja_user', JSON.stringify(data));
+          localStorage.setItem('vacina_ja_session', JSON.stringify(data));
           setLoginError('');
           return;
         }
@@ -215,7 +215,7 @@ export default function App() {
 
   const handleLogout = () => {
     setUser(null);
-    localStorage.removeItem('vacina_ja_user');
+    localStorage.removeItem('vacina_ja_session');
     clearSession();
     goToSite();
   };
