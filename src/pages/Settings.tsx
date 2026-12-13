@@ -18,7 +18,7 @@ interface User {
   email?: string;
   id: number;
   username: string;
-  role: 'admin' | 'enfermeiro';
+  role: 'admin' | 'medico' | 'enfermeiro' | 'laboratorio';
   nome_completo: string;
 }
 

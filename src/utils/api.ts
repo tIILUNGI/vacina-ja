@@ -6,7 +6,10 @@ import localStorageService, { StockItem, Patient, Vaccination, LocalNotification
 const getApiBaseUrl = (): string => {
   // First check VITE_API_BASE_URL, then check API_BASE_URL
   // @ts-ignore
-  const raw = import.meta.env.VITE_API_BASE_URL || (import.meta.env.API_BASE_URL as string) || '';
+  const raw = import.meta.env.VITE_API_BASE_URL || (import.meta.env.API_BASE_URL as string)
+    || ((typeof window !== 'undefined' && !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1'))
+      ? 'https://vacinaja-backende.onrender.com'
+      : '');
   return String(raw).trim().replace(/\/+$/, '');
 };
 
