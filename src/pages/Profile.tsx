@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   User, 
   Mail, 
@@ -90,28 +90,28 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
     
     if (type === 'vaccinations' || type === 'daily') {
       apiEndpoint = '/api/reports/daily';
-      title = 'Relatório de Vacinações do Dia';
+      title = 'Relat├│rio de Vacina├º├Áes do Dia';
       filename = `relatorio_vacinacoes_diario_${new Date().toISOString().split('T')[0]}.pdf`;
     } else if (type === 'patients') {
       apiEndpoint = '/api/pacientes';
-      title = 'Relatório de Pacientes';
+      title = 'Relat├│rio de Pacientes';
       filename = `relatorio_pacientes_${new Date().toISOString().split('T')[0]}.pdf`;
     } else if (type === 'stock') {
       apiEndpoint = '/api/vacinas';
-      title = 'Relatório de Stock de Vacinas';
+      title = 'Relat├│rio de Stock de Vacinas';
       filename = `relatorio_stock_${new Date().toISOString().split('T')[0]}.pdf`;
     } else if (type === 'monthly') {
       apiEndpoint = '/api/reports/monthly';
-      title = 'Relatório Mensal de Vacinações';
+      title = 'Relat├│rio Mensal de Vacina├º├Áes';
       const now = new Date();
       filename = `relatorio_vacinacoes_mensal_${now.getFullYear()}_${String(now.getMonth() + 1).padStart(2, '0')}.pdf`;
     } else if (type === 'waste') {
       apiEndpoint = '/api/reports/waste';
-      title = 'Relatório de Vacinas Perdidas/Descarte';
+      title = 'Relat├│rio de Vacinas Perdidas/Descarte';
       filename = `relatorio_desperdicio_${new Date().toISOString().split('T')[0]}.pdf`;
     } else if (type === 'coverage') {
       apiEndpoint = '/api/reports/coverage';
-      title = 'Relatório de Cobertura Vacinal';
+      title = 'Relat├│rio de Cobertura Vacinal';
       filename = `relatorio_cobertura_${new Date().toISOString().split('T')[0]}.pdf`;
     }
 
@@ -150,14 +150,14 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
       doc.setTextColor(255, 255, 255);
       doc.setFontSize(14);
       doc.setFont('helvetica', 'bold');
-      doc.text('MINISTÉRIO DA SAÚDE', margin + 32, 20);
+      doc.text('MINIST├ëRIO DA SA├ÜDE', margin + 32, 20);
       doc.setFontSize(9);
       doc.setFont('helvetica', 'normal');
-      doc.text('República de Angola', margin + 32, 27);
+      doc.text('Rep├║blica de Angola', margin + 32, 27);
       doc.setFontSize(8);
-      doc.text('Instituto Nacional de Saúde Pública', margin + 32, 34);
+      doc.text('Instituto Nacional de Sa├║de P├║blica', margin + 32, 34);
 
-      // System Logo (Vacina Já - right side)
+      // System Logo (Vacina J├í - right side)
       try {
         const logo = '/logo.jpeg';
         doc.addImage(logo, 'JPEG', pageWidth - margin - 30, 12, 30, 26);
@@ -173,10 +173,10 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
       // System title (right side)
       doc.setFontSize(12);
       doc.setFont('helvetica', 'bold');
-      doc.text('VACINA JÁ', pageWidth - margin - 15, 42, { align: 'center' });
+      doc.text('VACINA J├ü', pageWidth - margin - 15, 42, { align: 'center' });
       doc.setFontSize(7);
       doc.setFont('helvetica', 'normal');
-      doc.text('Sistema de Vacinação', pageWidth - margin - 15, 47, { align: 'center' });
+      doc.text('Sistema de Vacina├º├úo', pageWidth - margin - 15, 47, { align: 'center' });
 
       // Reset text color for content
       doc.setTextColor(0, 0, 0);
@@ -364,7 +364,7 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
         });
       } else {
         doc.setFont('helvetica', 'italic');
-        doc.text('Não foram encontrados dados para este relatório.', margin, yPos);
+        doc.text('N├úo foram encontrados dados para este relat├│rio.', margin, yPos);
       }
 
       // Footer
@@ -374,7 +374,7 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
         doc.setFontSize(8);
         doc.setTextColor(150, 150, 150);
         doc.text(
-          `Página ${i} de ${pageCount} | Vacina Já - Sistema de Vacinação`,
+          `P├ígina ${i} de ${pageCount} | Vacina J├í - Sistema de Vacina├º├úo`,
           pageWidth / 2,
           doc.internal.pageSize.getHeight() - 10,
           { align: 'center' }
@@ -385,7 +385,7 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
       doc.save(filename);
     } catch (error) {
       console.error('Error generating report:', error);
-      alert('Erro ao gerar relatório. Por favor, tente novamente.');
+      alert('Erro ao gerar relat├│rio. Por favor, tente novamente.');
     }
   };
 
@@ -406,7 +406,7 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
       });
     } catch (error) {
       console.error('Error fetching profile:', error);
-      setMessage({ type: 'error', text: 'Erro de comunicação ao carregar o perfil.' });
+      setMessage({ type: 'error', text: 'Erro de comunica├º├úo ao carregar o perfil.' });
     } finally {
       setLoading(false);
     }
@@ -426,7 +426,7 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.password && formData.password !== formData.confirmPassword) {
-      setMessage({ type: 'error', text: 'As palavras-passe não coincidem' });
+      setMessage({ type: 'error', text: 'As palavras-passe n├úo coincidem' });
       return;
     }
 
@@ -456,7 +456,7 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
         setMessage({ type: 'error', text: (err as any)?.error || 'Erro ao atualizar perfil' });
       }
     } catch (error) {
-      setMessage({ type: 'error', text: 'Erro de conexão' });
+      setMessage({ type: 'error', text: 'Erro de conex├úo' });
     } finally {
       setSaving(false);
     }
@@ -468,7 +468,7 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
     <div className="page-content">
       <div>
         <h2 className="section-title text-lg">O Meu Perfil</h2>
-        <p className="page-subtitle">Gerencie suas informações pessoais e segurança.</p>
+        <p className="page-subtitle">Gerencie suas informa├º├Áes pessoais e seguran├ºa.</p>
       </div>
 
       {/* Tabs */}
@@ -485,7 +485,7 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
           className={`tab-item flex items-center gap-2 ${activeTab === 'notifications' ? 'tab-item-active' : ''}`}
         >
           <Bell size={16} />
-          Notificações
+          Notifica├º├Áes
           {notifications.filter(n => !n.read).length > 0 && (
             <span className="badge badge-danger ml-1">
               {notifications.filter(n => !n.read).length}
@@ -497,7 +497,7 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
           className={`tab-item flex items-center gap-2 ${activeTab === 'reports' ? 'tab-item-active' : ''}`}
         >
           <FileText size={16} />
-          Relatórios
+          Relat├│rios
         </button>
       </div>
 
@@ -581,7 +581,7 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
                     className="input-field" 
                     value={formData.password}
                     onChange={e => setFormData({ ...formData, password: e.target.value })}
-                    placeholder="••••••••"
+                    placeholder="ÔÇóÔÇóÔÇóÔÇóÔÇóÔÇóÔÇóÔÇó"
                   />
                 </div>
                 <div className="space-y-2">
@@ -591,11 +591,11 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
                     className="input-field" 
                     value={formData.confirmPassword}
                     onChange={e => setFormData({ ...formData, confirmPassword: e.target.value })}
-                    placeholder="••••••••"
+                    placeholder="ÔÇóÔÇóÔÇóÔÇóÔÇóÔÇóÔÇóÔÇó"
                   />
                 </div>
               </div>
-              <p className="mt-3 text-xs text-slate-400 italic">Deixe em branco se não desejar alterar a senha.</p>
+              <p className="mt-3 text-xs text-slate-400 italic">Deixe em branco se n├úo desejar alterar a senha.</p>
             </div>
 
             <div className="flex justify-end pt-4 border-t border-slate-100">
@@ -604,7 +604,7 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
                 disabled={saving}
                 className="btn-primary"
               >
-                {saving ? 'Salvando...' : <><Save size={18} /> Salvar Alterações</>}
+                {saving ? 'Salvando...' : <><Save size={18} /> Salvar Altera├º├Áes</>}
               </button>
             </div>
           </form>
@@ -617,13 +617,13 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
         <div className="card">
           <h3 className="section-title mb-6 flex items-center gap-2">
             <Bell size={20} className="text-brand-primary" />
-            Minhas Notificações
+            Minhas Notifica├º├Áes
           </h3>
           
           {notifications.length === 0 ? (
             <div className="text-center py-12 text-slate-400">
               <Bell size={40} className="mx-auto mb-3 opacity-50" />
-              <p className="text-sm">Sem notificações</p>
+              <p className="text-sm">Sem notifica├º├Áes</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -676,17 +676,17 @@ export default function Profile({ onNavigate }: { onNavigate?: (page: any) => vo
         <div className="card">
           <h3 className="section-title mb-6 flex items-center gap-2">
             <FileText size={20} className="text-brand-primary" />
-            Gerar Relatórios
+            Gerar Relat├│rios
           </h3>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
-              { type: 'daily' as const, title: 'Diário', desc: 'Relatório de vaccinations do dia', icon: Calendar },
-              { type: 'monthly' as const, title: 'Mensal', desc: 'Relatório de vaccinations do mês', icon: Calendar },
-              { type: 'coverage' as const, title: 'Cobertura Vacinal', desc: 'Relatório de cobertura por grupo', icon: TrendingUp },
-              { type: 'waste' as const, title: 'Desperdício', desc: 'Relatório de vaccines perdidas', icon: AlertTriangle },
-              { type: 'patients' as const, title: 'Pacientes', desc: 'Relatório de todos os pacientes', icon: User },
-              { type: 'stock' as const, title: 'Stock', desc: 'Relatório do stock de vaccines', icon: Package },
+              { type: 'daily' as const, title: 'Di├írio', desc: 'Relat├│rio de vaccinations do dia', icon: Calendar },
+              { type: 'monthly' as const, title: 'Mensal', desc: 'Relat├│rio de vaccinations do m├¬s', icon: Calendar },
+              { type: 'coverage' as const, title: 'Cobertura Vacinal', desc: 'Relat├│rio de cobertura por grupo', icon: TrendingUp },
+              { type: 'waste' as const, title: 'Desperd├¡cio', desc: 'Relat├│rio de vaccines perdidas', icon: AlertTriangle },
+              { type: 'patients' as const, title: 'Pacientes', desc: 'Relat├│rio de todos os pacientes', icon: User },
+              { type: 'stock' as const, title: 'Stock', desc: 'Relat├│rio do stock de vaccines', icon: Package },
             ].map(({ type, title, desc, icon: Icon }) => (
               <button
                 key={type}
