@@ -97,13 +97,27 @@ export const apiFetch = async (endpoint: string, options?: RequestInit): Promise
   }
   
   const url = `${baseUrl}${endpoint}`;
+  const doFetch = () => fetch(url, { ...options, headers: mergedHeaders });
+
   try {
-    const response = await fetch(url, { ...options, headers: mergedHeaders });
+    let response = await doFetch();
+    // Render free cold start can return temporary 502/503/504 while waking up
+    if ([502, 503, 504].includes(response.status)) {
+      await new Promise(r => setTimeout(r, 3000));
+      try { response = await doFetch(); } catch {}
+    }
     if (response.ok) backendAvailable = true;
     return response;
   } catch (error) {
-    // Backend configured but unreachable: return explicit error (do not silently fake success)
-    return createMockResponse({ error: 'Nao foi possivel ligar ao servidor. Verifique a ligacao ou VITE_API_BASE_URL.' }, 503);
+    // Retry once for Render cold start / transient network hiccup
+    try {
+      await new Promise(r => setTimeout(r, 3000));
+      const response = await doFetch();
+      if (response.ok) backendAvailable = true;
+      return response;
+    } catch {
+      return createMockResponse({ error: 'N?o foi poss?vel ligar ao servidor. O backend pode estar a iniciar (Render gr?tis). Aguarde alguns segundos e tente novamente.' }, 503);
+    }
   }
 };
 
