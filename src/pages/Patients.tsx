@@ -208,10 +208,16 @@ export default function Patients() {
       errors.sexo = 'Sexo e obrigatorio.';
     }
 
-    if (formData.numero_identificacao.trim()) {
-      const biCheck = validateAngolanBI(formData.numero_identificacao);
+    const biTrim = formData.numero_identificacao.trim();
+    const ageYears = age?.years ?? null;
+    if (!biTrim) {
+      if (ageYears === null || ageYears >= 8) {
+        errors.numero_identificacao = 'N? do bilhete ? obrigat?rio para pessoas com 8 anos ou mais.';
+      }
+    } else {
+      const biCheck = validateAngolanBI(biTrim);
       if (!biCheck.ok) {
-        errors.numero_identificacao = biCheck.error || 'Numero do bilhete incorrecto.';
+        errors.numero_identificacao = biCheck.error || 'N?mero do bilhete incorrecto.';
       }
     }
 
@@ -610,7 +616,7 @@ export default function Patients() {
                     {formErrors.sexo && <p className="text-xs text-rose-600 font-medium">{formErrors.sexo}</p>}
                   </div>
                   <div className="space-y-2 md:col-span-2">
-                    <label className="form-label">Nº Identificação (BI Angolano)</label>
+                    <label className="form-label">Nº Identificação (BI Angolano) <span className='text-slate-400 font-normal'>(opcional &lt; 8 anos)</span></label>
                     <div className="flex flex-col sm:flex-row gap-2">
                       <input
                         value={formData.numero_identificacao}
