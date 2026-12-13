@@ -707,7 +707,18 @@ export default function Patients() {
                   </div>
                   <div className="space-y-2">
                     <label className="form-label">Contacto Telefónico</label>
-                    <input value={formData.contacto_responsavel} onChange={e => setFormData({...formData, contacto_responsavel: e.target.value})} className="input-field" placeholder="9XX XXX XXX" />
+                    <input
+                      type="tel"
+                      inputMode="tel"
+                      maxLength={20}
+                      value={formData.contacto_responsavel}
+                      onChange={e => {
+                        const v = e.target.value.replace(/[^0-9+\s-]/g, '');
+                        setFormData({...formData, contacto_responsavel: v});
+                      }}
+                      className="input-field"
+                      placeholder="9XX XXX XXX"
+                    />
                     {formErrors.contacto_responsavel && <p className="text-xs text-rose-600 font-medium">{formErrors.contacto_responsavel}</p>}
                   </div>
                 </div>
