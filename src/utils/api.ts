@@ -72,7 +72,7 @@ function createMockResponse(data: unknown, status = 200): Response {
 // Handle API errors and fallback to local storage
 function getSessionUserId(): string | null {
   try {
-    const raw = localStorage.getItem('vacina_ja_user');
+    const raw = localStorage.getItem('vacina_ja_session') || localStorage.getItem('vacina_ja_user');
     if (!raw) return null;
     const u = JSON.parse(raw);
     return u?.id ? String(u.id) : null;
